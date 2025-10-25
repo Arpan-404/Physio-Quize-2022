@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Quiz - Orthopedics & Physiotherapy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4CAF50;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-section {
+            padding: 40px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option-letter {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .option.selected {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .option.selected .option-letter {
+            background: white;
+            color: #667eea;
+        }
+
+        .option.selected .option-text {
+            color: white;
+        }
+
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .submit-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn.show {
+            display: block;
+        }
+
+        .explanation-section {
+            display: none;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .explanation-section.show {
+            display: block;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .correct-badge {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .incorrect-badge {
+            background: #f44336;
+            color: white;
+        }
+
+        .explanation-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .correct-answer {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .answer-label {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .answer-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .explanation-text {
+            color: #666;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .next-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .completion-section {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .completion-section.show {
+            display: block;
+        }
+
+        .completion-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .completion-title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+
+        .restart-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-section, .explanation-section {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .option {
+                padding: 15px;
+            }
+
+            .option-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Medical Quiz</h1>
+            <p>Orthopedics & Physiotherapy</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p style="margin-top: 10px; font-size: 14px;">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">100</span></p>
+        </div>
+
+        <div class="quiz-section" id="quizSection">
+            <div class="question-number" id="questionNumber">Question 1</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <button class="submit-btn" id="submitBtn">Submit Answer</button>
+        </div>
+
+        <div class="explanation-section" id="explanationSection">
+            <div id="resultBadge"></div>
+            <h2 class="explanation-title">Explanation</h2>
+            <div class="correct-answer">
+                <div class="answer-label">Correct Answer:</div>
+                <div class="answer-text" id="correctAnswerText"></div>
+                <div class="explanation-text" id="explanationText"></div>
+            </div>
+            <button class="next-btn" id="nextBtn">Next Question →</button>
+        </div>
+
+        <div class="completion-section" id="completionSection">
+            <div class="completion-icon">🎉</div>
+            <h2 class="completion-title">Quiz Completed!</h2>
+            <p style="font-size: 18px; color: #666; margin-bottom: 20px;">You've answered all 100 questions</p>
+            <div class="score-display" id="finalScore"></div>
+            <button class="restart-btn" onclick="location.reload()">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Origin of bone is from:",
+                options: ["Ectoderm", "Mesoderm", "Endoderm", "All of the above"],
+                correct: 1,
+                explanation: "The mesodermal germ layer is the origin of all connective tissues, including bone, cartilage, and muscle."
+            },
+            {
+                question: "Acute osteomyelitis is commonly caused by:",
+                options: ["Staph aureus", "S.pyogenes", "H.influenae", "Salmonella"],
+                correct: 0,
+                explanation: "Staphylococcus aureus is the most common causative organism for acute osteomyelitis across all age groups."
+            },
+            {
+                question: "In Potts spine the disease starts in the:",
+                options: ["Intervertebral DISK", "Anterior vertebral margin", "Posterior vertebral margin", "Paravertebral soft tissue"],
+                correct: 3,
+                explanation: "Tuberculous spondylitis (Pott's disease) typically starts in the paravertebral soft tissues and then spreads to the anterior-inferior part of the vertebral body."
+            },
+            {
+                question: "Osteoid osteoma originates from:",
+                options: ["Periosteum", "Cortex", "Medullary cavity", "All of the above"],
+                correct: 1,
+                explanation: "The vast majority of osteoid osteomas are located within the cortex of bones."
+            },
+            {
+                question: "Bone metastasis can be best evaluated by:",
+                options: ["X ray", "99m Tc bone scan", "111 Indium scan", "Cal-alkaline phosphatase evaluation"],
+                correct: 1,
+                explanation: "A bone scan is highly sensitive for detecting increased bone turnover and is the best initial screening tool for widespread bone metastases."
+            },
+            {
+                question: "A green stick fracture:",
+                options: ["Occurs in old age", "Doesn't occur in child", "Spiral fracture of tubular bone", "Fracture in part of cortex"],
+                correct: 3,
+                explanation: "A greenstick fracture is an incomplete fracture where the bone bends and cracks only on one side (the convex side), like breaking a green twig."
+            },
+            {
+                question: "The single most important factor in fracture healing is:",
+                options: ["Correct bone alignment", "Accurate reduction", "Immobilization", "Organization of clot"],
+                correct: 2,
+                explanation: "Continuous and effective immobilization is the most crucial factor, as it allows the fragile healing callus to form and mature without being disrupted by movement."
+            },
+            {
+                question: "Perthes disease is common to age group of:",
+                options: ["1 – 5 years", "6 – 10 years", "11 – 15 years", "16 – 20 years"],
+                correct: 1,
+                explanation: "Legg-Calvé-Perthes disease, avascular necrosis of the femoral head, is most common in children aged 4-8 years, with the 6-10 range being a core demographic."
+            },
+            {
+                question: "The sequestrum in x-ray appears:",
+                options: ["Dense", "Light", "Isodense as surrounding bone", "Any of the above"],
+                correct: 0,
+                explanation: "A sequestrum is a piece of dead bone that has separated from the healthy bone. It appears denser (sclerotic) on an X-ray because it does not undergo normal resorption and remodeling."
+            },
+            {
+                question: "First bone to ossify in foetal life is:",
+                options: ["Femur", "Tibia", "Clavicle", "Sternum"],
+                correct: 2,
+                explanation: "The clavicle is the first bone in the body to begin the process of ossification, around the 5th-6th week of fetal development."
+            },
+            {
+                question: "The joint most likely to have recurrent dislocation is:",
+                options: ["Ankle", "Knee", "Shoulder", "Patella"],
+                correct: 2,
+                explanation: "The glenohumeral (shoulder) joint is the most mobile and least stable major joint, making it highly prone to recurrent dislocations."
+            },
+            {
+                question: "Radial nerve palsy may occur in fracture of humerus involving:",
+                options: ["Surgical neck", "Shaft", "Lower end", "All of the above"],
+                correct: 1,
+                explanation: "The radial nerve runs in the spiral groove of the humeral shaft. A mid-shaft fracture is the most common cause of radial nerve injury."
+            },
+            {
+                question: "Cubitus valgus of elbow commonly follows fracture of:",
+                options: ["Lateral condyle", "Medial condyle", "Capitulum", "Lower third of humerus"],
+                correct: 0,
+                explanation: "The classic cause of cubitus valgus is a malunited lateral condyle fracture of the humerus in children."
+            },
+            {
+                question: "The carpal bone most commonly fractured is:",
+                options: ["Triquetrum", "Hamate", "Capitate", "Scaphoid"],
+                correct: 3,
+                explanation: "The scaphoid is the most commonly fractured carpal bone, accounting for about 60-70% of all carpal fractures."
+            },
+            {
+                question: "The most common injury following pelvic fracture is of:",
+                options: ["Bladder", "Urethra", "Rectum", "Vagina"],
+                correct: 1,
+                explanation: "The most common urological injury associated with pelvic fractures, especially in males, is a rupture of the posterior urethra."
+            },
+            {
+                question: "Normal neck-shaft angle of femur is:",
+                options: ["90 degree", "120 degree", "150 degree", "170 degree"],
+                correct: 1,
+                explanation: "The normal neck-shaft angle in adults is approximately 125 degrees (closest to 120 degrees in the options provided)."
+            },
+            {
+                question: "Chronaxie for denervated muscle:",
+                options: ["< 1ms", "< 10ms", ">10ms", ">1ms"],
+                correct: 2,
+                explanation: "Chronaxie is the pulse duration needed to stimulate a tissue at twice the rheobase strength. Denervated muscle has a much higher chronaxie (>10ms) compared to innervated muscle (<1ms)."
+            },
+            {
+                question: "Non myelinated fibre is:",
+                options: ["A Alpha", "A Beta", "A Gamma", "C"],
+                correct: 3,
+                explanation: "C fibers are small, slow-conducting, and unmyelinated pain and temperature fibers."
+            },
+            {
+                question: "Accommodation pulse can stimulate:",
+                options: ["Sensory nerve", "Motor nerve", "Muscle", "All of the above"],
+                correct: 3,
+                explanation: "Accommodation is a property of all excitable tissues (nerve and muscle). An accommodation pulse (a slowly rising current) will fail to stimulate any of them if the rise is too slow."
+            },
+            {
+                question: "IRR of 1000 nm wave length can penetrate upto:",
+                options: ["Epidermis", "Dermis", "Muscle", "Bones"],
+                correct: 1,
+                explanation: "Infrared Radiation (IRR), particularly near-infrared, can penetrate up to a few millimeters into the dermis."
+            },
+            {
+                question: "Epidermal transit time is about:",
+                options: ["30 days", "6 days", "21 days", "28 days"],
+                correct: 2,
+                explanation: "The epidermal transit time (the time for a basal cell to reach the stratum corneum) is typically 14-21 days, with 21 days being the closest standard estimate."
+            },
+            {
+                question: "Region of thermal comfort is between:",
+                options: ["45 to 50 °C", "30 to 35 °C", "5 to 35 °C", "5 to 45 °C"],
+                correct: 1,
+                explanation: "The zone of thermal comfort is generally between 18°C and 26°C for ambient air, with 30-35°C being closest among the options for skin surface temperature comfort."
+            },
+            {
+                question: "The UVR most effective in producing Vitamin D is:",
+                options: ["400-313nm", "200-280nm", "280-300nm", "None of the above"],
+                correct: 2,
+                explanation: "UVB radiation in the range of 290-315 nm (280-300nm in options) is responsible for converting 7-dehydrocholesterol in the skin to pre-vitamin D3."
+            },
+            {
+                question: "The strongest predictor for intramuscular cooling is:",
+                options: ["Skin temp", "Adipose tissue thickness", "Room temp", "Time"],
+                correct: 1,
+                explanation: "Subcutaneous fat acts as an insulator. Thicker adipose tissue significantly reduces the cooling effect of cryotherapy on the underlying muscle."
+            },
+            {
+                question: "Spasticity can be reduced by:",
+                options: ["Heating", "Prolonged cooling", "TENS", "All of the above"],
+                correct: 1,
+                explanation: "Cryotherapy reduces nerve conduction velocity and muscle spindle sensitivity, which can temporarily reduce spasticity."
+            },
+            {
+                question: "Galvanic current is:",
+                options: ["AC", "DC", "Interrupted current", "Modified current"],
+                correct: 1,
+                explanation: "Galvanic current is a continuous, unidirectional Direct Current."
+            },
+            {
+                question: "Depolarisation of nerve occurs when the current is beyond threshold value about:",
+                options: ["1mv", "10mv", "100mv", "1000mv"],
+                correct: 1,
+                explanation: "The threshold for depolarization of a nerve is typically around 15 mV (closest to 10mv in the options provided)."
+            },
+            {
+                question: "The mean dielectric constant value of body tissue is:",
+                options: ["50", "70", "80", "None of the above"],
+                correct: 3,
+                explanation: "The dielectric constant of body tissues varies greatly with frequency and tissue type. There is no single 'mean' value that applies universally."
+            },
+            {
+                question: "Wallerian degeneration is completed by:",
+                options: ["20 days", "14 days", "7 days", "1 month"],
+                correct: 3,
+                explanation: "Wallerian degeneration, the process where the axon distal to a cut degenerates, can take several weeks in humans. One month is a reasonable approximation."
+            },
+            {
+                question: "Ideal temp of therapeutic pool:",
+                options: ["30-35°C", "35-40°C", "40-45°C", "26-30°C"],
+                correct: 0,
+                explanation: "The ideal temperature for a therapeutic pool used for exercise is typically 33-36°C (30-35°C range)."
+            },
+            {
+                question: "Cryotherapy used for:",
+                options: ["Chronic muscle pain", "Sports injury", "Both A & B", "None of the above"],
+                correct: 1,
+                explanation: "Cryotherapy's primary use is in the acute phase of sports injuries (e.g., sprains, strains) to reduce pain, swelling, and inflammation."
+            },
+            {
+                question: "The unit of capacitance is:",
+                options: ["Ampere", "Volt", "Farad", "None of above"],
+                correct: 2,
+                explanation: "Farad is the unit of capacitance."
+            },
+            {
+                question: "Low frequency current is upto:",
+                options: ["1000 Hz", "50Hz", "100Hz", "None of the above"],
+                correct: 0,
+                explanation: "In electrotherapy, low-frequency currents are generally defined as those up to 1000 Hz (1 kHz)."
+            },
+            {
+                question: "Which of the following is an absolute contraindication for electrical stimulation?",
+                options: ["Pacemaker", "Insensitive skin", "Unconscious patient", "Ischemic heart disease"],
+                correct: 0,
+                explanation: "Electrical stimulation can interfere with the function of an implanted pacemaker or defibrillator, making it an absolute contraindication."
+            },
+            {
+                question: "Nerve accommodation can be avoided by:",
+                options: ["Surging the current", "Using varying current", "Use a varying current that rise and fall suddenly", "None of the above"],
+                correct: 2,
+                explanation: "Accommodation occurs with a slowly rising current. Using a current with a very fast rise time (square wave) prevents accommodation."
+            },
+            {
+                question: "The electrode which can easily depolarize the membrane of nerve is:",
+                options: ["Positively charged", "Negatively charged", "Called indifferent electrode", "None of above"],
+                correct: 1,
+                explanation: "The cathode (negative) attracts positive ions from the outside of the membrane, reducing the membrane potential and making it easier to reach the threshold for depolarization."
+            },
+            {
+                question: "The appropriate current to know tendon rupture:",
+                options: ["Faradic current", "TENS", "Galvanic current", "All of the above"],
+                correct: 2,
+                explanation: "A prolonged galvanic current can stimulate the muscle directly, even if the tendon is severed. This helps differentiate between nerve injury and tendon rupture."
+            },
+            {
+                question: "The rheobase is:",
+                options: ["Unchanged in denervated muscle", "Increased in denervated muscle", "Decreased in denervated muscle", "None of above"],
+                correct: 1,
+                explanation: "Rheobase is the minimum current intensity needed to produce a response. In denervated muscle, the excitability is lower, so a higher current (increased rheobase) is required."
+            },
+            {
+                question: "In iontophoresis the total number of ions introduced into the tissue is proportional to:",
+                options: ["Current", "Current density", "The time of application", "Both B and C"],
+                correct: 0,
+                explanation: "The total number of ions transferred is proportional to the total current (I) multiplied by the time (t), governed by Faraday's Law (Q = I*t)."
+            },
+            {
+                question: "For iontophoresis the positively charged ion should be kept in:",
+                options: ["Anode", "Cathode", "Both the electrode", "Any electrode"],
+                correct: 0,
+                explanation: "Like charges repel. The positive anode will repel positively charged ions into the skin."
+            },
+            {
+                question: "How much change of action potentials can trigger a depolarization?",
+                options: ["5 to 10mv", "10 to 15mv", "15 to 20mv", ">25mv"],
+                correct: 2,
+                explanation: "The resting membrane potential is about -70mV. The threshold for depolarization is about -55mV. The change required is approximately 15mV (15 to 20mv range)."
+            },
+            {
+                question: "Chemical reaction increased for each 1 degree C increase of tissue temp:",
+                options: ["10.00%", "20.00%", "14.00%", "13.00%"],
+                correct: 3,
+                explanation: "The standard Q10 rule in physiology states that metabolic reactions increase by roughly 10-13% per 1°C rise. 13.00% is the most accurate estimate."
+            },
+            {
+                question: "What can be the source for iontophoresis in hyperhydrosis:",
+                options: ["Iodine", "Acetic acid", "Zinc", "Tap water"],
+                correct: 3,
+                explanation: "Tap water iontophoresis is a common and effective treatment for hyperhidrosis (excessive sweating)."
+            },
+            {
+                question: "For edema reduction the following ion used:",
+                options: ["Acetate", "Copper", "Hyaluronidase", "None of the above"],
+                correct: 2,
+                explanation: "Hyaluronidase is an enzyme that breaks down hyaluronic acid, reducing tissue viscosity and increasing permeability, helping to reduce edema."
+            },
+            {
+                question: "Alpha beta fibers stimulated by:",
+                options: ["High TENS", "Low TENS", "Both", "None of the above"],
+                correct: 0,
+                explanation: "High-frequency, low-intensity TENS primarily stimulates A-beta fibers for pain relief via the gate control theory."
+            },
+            {
+                question: "UVA is:",
+                options: ["Biotic", "Abiotic", "Germicidal", "None of the above"],
+                correct: 3,
+                explanation: "UVA (315-400 nm) is often referred to as 'black light' and is used for tanning and treating skin conditions. None of the other terms accurately describe it."
+            },
+            {
+                question: "The local erythema after IRR may last upto:",
+                options: ["10min", "20min", "30min", "1h"],
+                correct: 2,
+                explanation: "The erythema (redness) produced by Infrared Radiation (IRR) is due to vasodilation and typically fades within 30 minutes after treatment."
+            },
+            {
+                question: "Thermionic valve is a device that allow electron to flow in:",
+                options: ["Reverse direction", "Both directions", "One direction", "All direction"],
+                correct: 2,
+                explanation: "A thermionic valve (or vacuum tube) acts as a diode, allowing electrons to flow from the heated cathode to the anode only in one direction."
+            },
+            {
+                question: "The device that measure electrical resistance is:",
+                options: ["Ohmmeter", "Potentiometer", "Voltmeter", "Transformer"],
+                correct: 0,
+                explanation: "An ohmmeter is specifically designed to measure electrical resistance."
+            },
+            {
+                question: "At the NMJ the chemical released is:",
+                options: ["Calcium", "Prostaglandin", "Acetylcholine", "Adrenaline"],
+                correct: 2,
+                explanation: "Acetylcholine is the primary neurotransmitter at the neuromuscular junction (NMJ)."
+            },
+            {
+                question: "Power of muscle increase with:",
+                options: ["Increase in poundage/weight", "Increase in leverage of resisting force", "Increase in duration of exercises", "All of the above"],
+                correct: 0,
+                explanation: "Power is defined as work done per unit time (Force x Velocity). Increasing the weight/resistance while maintaining speed increases power."
+            },
+            {
+                question: "Shadow walking is a type of ______ walking:",
+                options: ["Non weight bearing", "Partial weight bearing", "Full weight bearing", "None of the above"],
+                correct: 2,
+                explanation: "Shadow walking involves practicing the gait pattern without physical support, just 'shadowing' the therapist, implying full weight bearing."
+            },
+            {
+                question: "Friction manipulation are ______ than kneading:",
+                options: ["Deeper", "Superficial", "Equal", "All of the above"],
+                correct: 0,
+                explanation: "Friction massage is a specific, deep, transverse technique aimed at breaking down adhesions, generally deeper than kneading."
+            },
+            {
+                question: "______ manipulation is used in cases of insomnia:",
+                options: ["Stroking", "Pressure", "Friction", "All of the above"],
+                correct: 0,
+                explanation: "For insomnia, gentle, rhythmic, superficial techniques like slow stroking (effleurage) are most appropriate for relaxation."
+            },
+            {
+                question: "Groove in PNF refers to:",
+                options: ["Maximum Resistance", "Diagonal Pattern of Movements", "Repetition", "Proprioceptive Stimuli"],
+                correct: 0,
+                explanation: "In PNF, 'grooving' occurs when maximal resistance to strong components facilitates weaker ones through irradiation."
+            },
+            {
+                question: "Flexor tone is increased by:",
+                options: ["External Stimuli", "Discomfort of Digestive tract", "Bladder Distension", "Both B&C"],
+                correct: 3,
+                explanation: "Noxious stimuli from visceral organs, such as a full bladder or bowel discomfort, can reflexively increase flexor tone and spasticity."
+            },
+            {
+                question: "Two point discrimination is:",
+                options: ["Ability to distinguish two different Areas", "Ability to touch two points", "Ability to see two points", "None of the above"],
+                correct: 3,
+                explanation: "Two-point discrimination is the ability to discern that two nearby objects touching the skin are truly two distinct points, not one. It measures tactile acuity."
+            },
+            {
+                question: "Pen test is indicated:",
+                options: ["To assess Abductor pollicis power", "To assess Adductor pollicis power", "To assess Flexor pollicis power", "None of the above"],
+                correct: 1,
+                explanation: "The pen test (or Froment's sign) assesses adductor pollicis power and is used to detect ulnar nerve palsy."
+            },
+            {
+                question: "The muscular weakness is due to:",
+                options: ["Interference of motor pathway to motor areas", "Nerve paralysis", "Spastic paralysis", "Brain damage"],
+                correct: 0,
+                explanation: "While all options can cause weakness, interference with motor pathways (such as in stroke or spinal cord injury) is a primary cause."
+            },
+            {
+                question: "The differentiating feature of poly-neuropathy from poliomyelitis is:",
+                options: ["Muscle weakness", "Muscle Atrophy", "No sensory involvement", "Symmetrical Muscle Involvement"],
+                correct: 3,
+                explanation: "Polyneuropathy typically causes symmetrical, distal weakness. Poliomyelitis is an asymmetric, focal motor neuron disease."
+            },
+            {
+                question: "Muscle is most efficient in ______ range:",
+                options: ["Outer", "Outer part of Middle", "Inner part of Middle", "Inner"],
+                correct: 1,
+                explanation: "A muscle is most efficient at generating force in the mid-range to outer range, where optimal actin-myosin overlap occurs."
+            },
+            {
+                question: "Attenuation of Ultrasound is due to:",
+                options: ["Reflection and Refraction", "Absorption and Scattering", "Reflection and Scattering", "Scattering and Refraction"],
+                correct: 1,
+                explanation: "The main causes of ultrasound attenuation in soft tissue are absorption (conversion to heat) and scattering (deflection of waves)."
+            },
+            {
+                question: "The mode of heat transfer by hot pack, whirl pool bath, paraffin wax bath is:",
+                options: ["Conduction and convection", "Conduction and radiation", "Radiation and convection", "Conduction, radiation and convection"],
+                correct: 0,
+                explanation: "Hot pack and paraffin wax transfer heat via conduction (direct contact). Whirlpool bath transfers heat via convection (movement of heated fluid)."
+            },
+            {
+                question: "Writer's cramp refers to:",
+                options: ["Clonus of the upper limb muscle", "Cerebellar lesion causing tone imbalance", "Focal dystonia of upper limb muscle", "Focal rigidity of upper limb muscle"],
+                correct: 2,
+                explanation: "Writer's cramp is a task-specific focal dystonia, an involuntary muscle contraction occurring only during writing."
+            },
+            {
+                question: "Apley's grinding test is to see:",
+                options: ["Labral tear", "LCL injury", "Meniscus injury", "MCL injury"],
+                correct: 2,
+                explanation: "Apley's compression test (grinding) is used to detect meniscal tears in the knee."
+            },
+            {
+                question: "The temperature of fluidotherapy unit should be:",
+                options: ["Between 30-35°", "Above 60°", "Between 38-45°", "Between 27-34°"],
+                correct: 2,
+                explanation: "The typical therapeutic range for fluidotherapy is 38-45°C (100-113°F), providing dry heat."
+            },
+            {
+                question: "The contraindication of hydrotherapy is:",
+                options: ["Convulsion", "Incontinence of bowel & bladder", "Respiratory disease", "All of the above"],
+                correct: 0,
+                explanation: "Convulsion (seizure) is an absolute contraindication as it poses a life-threatening risk in water. Incontinence is also a contraindication due to hygiene concerns."
+            },
+            {
+                question: "Ramsay Hunt syndrome caused due to the involvement of:",
+                options: ["Radial nerve", "Facial nerve", "Axillary nerve", "Vagus nerve"],
+                correct: 1,
+                explanation: "Ramsay Hunt Syndrome is caused by varicella-zoster virus reactivation in the geniculate ganglion of the facial nerve (CN VII)."
+            },
+            {
+                question: "To apply traction force to upper Cervical spine:",
+                options: ["The spine should be kept in 20° flexion", "The spine should be kept in neutral position", "The spine should be kept in 30° flexion", "The spine should be kept in 20° extension"],
+                correct: 1,
+                explanation: "To target the upper cervical spine (Occiput-C1-C2), the neck should be in neutral to slight flexion (0-5 degrees)."
+            },
+            {
+                question: "The most common complication of prolonged bed rest is:",
+                options: ["DVT", "Pneumonia", "Pressure sore", "Renal calculi"],
+                correct: 2,
+                explanation: "Pressure sores (decubitus ulcers) are extremely common in patients on prolonged bed rest due to unrelieved pressure on bony prominences."
+            },
+            {
+                question: "The most common cause of stroke is:",
+                options: ["Embolism", "Haemorrhage", "Thrombosis", "Vasospasm"],
+                correct: 2,
+                explanation: "Cerebral thrombosis (ischemic stroke due to a clot forming in a cerebral artery) is the most common cause of stroke."
+            },
+            {
+                question: "The most common site of pressure sore is:",
+                options: ["Sacrum", "Heel", "Ischial tuberosity", "Greater trochanter"],
+                correct: 0,
+                explanation: "The sacrum is the most common site for pressure sores in bedridden patients."
+            },
+            {
+                question: "The most common site of DVT is:",
+                options: ["Upper limb", "Lower limb", "Abdomen", "Head"],
+                correct: 1,
+                explanation: "Deep Vein Thrombosis (DVT) most commonly occurs in the deep veins of the lower limbs."
+            },
+            {
+                question: "The most common cause of Erb's palsy is:",
+                options: ["Fall on the shoulder", "Birth injury", "Gun shot injury", "All of the above"],
+                correct: 1,
+                explanation: "Erb's palsy is most commonly a birth injury resulting from traction on the brachial plexus during difficult delivery."
+            },
+            {
+                question: "The most common site of fracture in osteoporosis is:",
+                options: ["Neck of femur", "Distal radius", "Vertebrae", "Neck of humerus"],
+                correct: 2,
+                explanation: "Vertebral compression fractures are the most common osteoporotic fractures."
+            },
+            {
+                question: "The most common site of TB of spine is:",
+                options: ["Cervical", "Thoracic", "Lumbar", "Sacral"],
+                correct: 1,
+                explanation: "The lower thoracic and upper lumbar vertebrae are the most common sites for Pott's disease (TB spine)."
+            },
+            {
+                question: "The most common site of spondylolisthesis is:",
+                options: ["C5-C6", "L4-L5", "L5-S1", "T12-L1"],
+                correct: 2,
+                explanation: "The L5-S1 level is the most common site for spondylolisthesis, often due to a pars interarticularis defect."
+            },
+            {
+                question: "The most common cause of low back pain is:",
+                options: ["Postural", "Disc prolapse", "Spondylolisthesis", "Ankylosing spondylitis"],
+                correct: 0,
+                explanation: "The vast majority of low back pain is mechanical or non-specific, with poor posture and muscle strain being very common causes."
+            },
+            {
+                question: "The most common site of disc prolapse is:",
+                options: ["C5-C6", "L4-L5", "T12-L1", "L1-L2"],
+                correct: 1,
+                explanation: "The L4-L5 and L5-S1 discs are the most common sites for prolapse, with L4-L5 being extremely frequent."
+            },
+            {
+                question: "The most common cause of trigger finger is:",
+                options: ["Idiopathic", "Rheumatoid arthritis", "Diabetes", "Gout"],
+                correct: 0,
+                explanation: "Most cases of trigger finger (stenosing tenosynovitis) are idiopathic (no known cause)."
+            },
+            {
+                question: "The most common site of ganglion is:",
+                options: ["Dorsum of wrist", "Volar aspect of wrist", "Dorsum of foot", "Popliteal fossa"],
+                correct: 0,
+                explanation: "The dorsum of the wrist is the most common location for a ganglion cyst."
+            },
+            {
+                question: "The most common cause of sciatica is:",
+                options: ["Prolapsed intervertebral disc", "Piriformis syndrome", "Spinal stenosis", "Spondylolisthesis"],
+                correct: 0,
+                explanation: "A herniated disc, most commonly at L4-L5 or L5-S1, compressing nerve roots, is the most frequent cause of sciatica."
+            },
+            {
+                question: "The most common cause of flat foot is:",
+                options: ["Congenital", "Paralytic", "Traumatic", "All of the above"],
+                correct: 0,
+                explanation: "The most common type of flat foot in children is flexible flat foot, often considered a normal physiological variant (congenital)."
+            },
+            {
+                question: "The most common complication of Colles fracture is:",
+                options: ["Malunion", "Non-union", "Infection", "Volkmann's ischemic contracture"],
+                correct: 0,
+                explanation: "Malunion, often resulting in a 'dinner fork' deformity, is the most common complication of a Colles fracture."
+            },
+            {
+                question: "The most common cause of supraspinatus tendinitis is:",
+                options: ["Trauma", "Impingement", "Infection", "All of the above"],
+                correct: 1,
+                explanation: "Repetitive impingement of the supraspinatus tendon under the coracoacromial arch is the most common cause of tendinitis and tears."
+            },
+            {
+                question: "The most common cause of winging of scapula is:",
+                options: ["Injury to dorsal scapular nerve", "Injury to spinal accessory nerve", "Injury to long thoracic nerve", "Injury to thoracodorsal nerve"],
+                correct: 2,
+                explanation: "The long thoracic nerve innervates the serratus anterior muscle. Its injury is the classic cause of scapular winging."
+            },
+            {
+                question: "The most common complication of fracture of shaft of humerus is:",
+                options: ["Injury to radial nerve", "Injury to ulnar nerve", "Injury to median nerve", "Injury to axillary nerve"],
+                correct: 0,
+                explanation: "The radial nerve runs in the spiral groove of the humeral shaft and is most commonly injured in shaft fractures."
+            },
+            {
+                question: "The most common cause of anterior dislocation of shoulder is:",
+                options: ["Fall on the outstretched hand", "Direct violence to shoulder", "Electric shock", "Convulsion"],
+                correct: 0,
+                explanation: "Fall on an outstretched hand (FOOSH) is the classic mechanism for anterior shoulder dislocation."
+            },
+            {
+                question: "The most common type of club foot is:",
+                options: ["Equino varus", "Equino valgus", "Calcaneo varus", "Calcaneo valgus"],
+                correct: 0,
+                explanation: "Talipes Equinovarus is the most common type of congenital clubfoot."
+            },
+            {
+                question: "The most common site of osteoarthritis is:",
+                options: ["Hip", "Knee", "Spine", "Shoulder"],
+                correct: 1,
+                explanation: "The knee is the most commonly affected joint by osteoarthritis."
+            },
+            {
+                question: "The most common site of osteosarcoma is:",
+                options: ["Lower end of femur", "Upper end of tibia", "Upper end of humerus", "Lower end of radius"],
+                correct: 0,
+                explanation: "The most common sites for osteosarcoma are the metaphyseal regions of long bones, with the distal femur being the most frequent."
+            },
+            {
+                question: "The most common benign bone tumour is:",
+                options: ["Osteoid osteoma", "Osteochondroma", "Giant cell tumour", "Enchondroma"],
+                correct: 1,
+                explanation: "Osteochondroma is the most common benign bone tumor."
+            },
+            {
+                question: "The most common malignant bone tumour is:",
+                options: ["Osteosarcoma", "Chondrosarcoma", "Ewing's sarcoma", "Metastasis"],
+                correct: 3,
+                explanation: "Metastatic carcinoma (spread from another organ like breast, prostate, lung) is the most common type of malignant tumor found in bone."
+            },
+            {
+                question: "The most common cause of pathological fracture is:",
+                options: ["Osteoporosis", "Osteomalacia", "Paget's disease", "Bone tumour"],
+                correct: 0,
+                explanation: "Osteoporosis is the most common cause of pathological fractures worldwide (e.g., vertebral, hip fractures)."
+            },
+            {
+                question: "The most common cause of genu valgum is:",
+                options: ["Rickets", "Trauma", "Infection", "All of the above"],
+                correct: 0,
+                explanation: "Nutritional rickets is the most common cause of genu valgum (knock knees) in children."
+            },
+            {
+                question: "The most common cause of scoliosis is:",
+                options: ["Congenital", "Paralytic", "Idiopathic", "Traumatic"],
+                correct: 2,
+                explanation: "Idiopathic scoliosis, with no known cause, accounts for about 80% of all cases."
+            },
+            {
+                question: "The most common nerve involved in leprosy is:",
+                options: ["Ulnar nerve", "Median nerve", "Radial nerve", "Common peroneal nerve"],
+                correct: 0,
+                explanation: "The ulnar nerve is the most commonly affected peripheral nerve in leprosy."
+            },
+            {
+                question: "The most common type of cerebral palsy is:",
+                options: ["Spastic", "Athetoid", "Ataxic", "Mixed"],
+                correct: 0,
+                explanation: "Spastic cerebral palsy is the most common type, accounting for about 70-80% of cases."
+            },
+            {
+                question: "The most common cause of head injury is:",
+                options: ["Road traffic accident", "Fall", "Assault", "Sports injury"],
+                correct: 0,
+                explanation: "Road traffic accidents (RTAs) are the leading cause of traumatic brain injury."
+            },
+            {
+                question: "The most common complication of fracture is:",
+                options: ["Delayed union", "Non-union", "Malunion", "Infection"],
+                correct: 0,
+                explanation: "Delayed union is a very common complication, where the fracture takes longer than expected to heal."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let correctAnswers = 0;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestionIndex];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = quizData.length;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(index);
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            selectedAnswer = null;
+            document.getElementById('submitBtn').classList.remove('show');
+            updateProgressBar();
+        }
+
+        function selectOption(index) {
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+            document.getElementById('submitBtn').classList.add('show');
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const question = quizData[currentQuestionIndex];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            if (isCorrect) {
+                correctAnswers++;
+            }
+            
+            // Show explanation section
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('explanationSection').classList.add('show');
+            
+            // Display result badge
+            const resultBadge = document.getElementById('resultBadge');
+            if (isCorrect) {
+                resultBadge.innerHTML = '<span class="result-badge correct-badge">✓ Correct!</span>';
+            } else {
+                resultBadge.innerHTML = '<span class="result-badge incorrect-badge">✗ Incorrect</span>';
+            }
+            
+            // Display correct answer and explanation
+            document.getElementById('correctAnswerText').textContent = 
+                `${String.fromCharCode(65 + question.correct)}. ${question.options[question.correct]}`;
+            document.getElementById('explanationText').textContent = question.explanation;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= quizData.length) {
+                showCompletion();
+                return;
+            }
+            
+            document.getElementById('explanationSection').classList.remove('show');
+            document.getElementById('quizSection').style.display = 'block';
+            loadQuestion();
+        }
+
+        function showCompletion() {
+            document.getElementById('explanationSection').classList.remove('show');
+            document.getElementById('completionSection').classList.add('show');
+            
+            const percentage = Math.round((correctAnswers / quizData.length) * 100);
+            document.getElementById('finalScore').textContent = 
+                `${correctAnswers}/${quizData.length} (${percentage}%)`;
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+        // Load first question on page load
+        loadQuestion();
+    </script>
+</body>
+</html>
